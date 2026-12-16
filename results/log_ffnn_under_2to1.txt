@@ -1,0 +1,44 @@
+ep0 val_loss=0.3533 f1=0.8274
+ep1 val_loss=0.3561 f1=0.8198
+ep2 val_loss=0.3518 f1=0.8265
+ep3 val_loss=0.3589 f1=0.8273
+ep4 val_loss=0.3845 f1=0.8142
+ep5 val_loss=0.3870 f1=0.8175
+ep6 val_loss=0.4251 f1=0.8261
+ep7 val_loss=0.4034 f1=0.8234
+ep8 val_loss=0.4363 f1=0.8214
+ep9 val_loss=0.4959 f1=0.7567
+ep10 val_loss=0.5056 f1=0.8201
+ep11 val_loss=0.6625 f1=0.8241
+ep12 val_loss=0.5465 f1=0.8165
+{
+ "model": "ffnn",
+ "policy": "under_2to1",
+ "n_train": 68361,
+ "epochs_run": 13,
+ "minutes": 1.2,
+ "val_macro_f1": 0.8265391643886277,
+ "test_accuracy": 0.8828303850156087,
+ "test_accuracy_ci95": [
+  0.8762747138397503,
+  0.8894953173777316
+ ],
+ "test_macro_f1": 0.8499979566964934,
+ "test_macro_f1_ci95": [
+  0.8414507370158227,
+  0.8585781224230232
+ ],
+ "test_auroc": 0.886786267055458,
+ "test_pr_auc": 0.85368021963405,
+ "test_mcc": 0.7099729703352083,
+ "confusion_matrix": [
+  [
+   6490,
+   271
+  ],
+  [
+   855,
+   1994
+  ]
+ ]
+}
