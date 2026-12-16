@@ -234,4 +234,12 @@ The original numbers came from a split with leakage: images were augmented x3 an
 | under_2to1 (chosen) | 68,361 | 0.940 | 95.6% |
 | natural + class weights | 76,872 | 0.938 | 95.4% |
 
+### Figures
+
+![Confusion matrices](figures/crack_confusion.png)
+![ROC and precision-recall](figures/crack_roc_pr.png)
+![ResNet18 mistakes](figures/crack_resnet_mistakes.png)
+
+Many ResNet18 "misses" are faint hairline cracks or textured surfaces; a few look like labelling noise. Regenerate with `uv run python scripts/make_figures.py`.
+
 Reproduce: `uv sync`, `uv run python scripts/audit.py`, `uv run python scripts/make_splits.py`, `uv run python run_crack.py --model resnet --policy under_2to1`. Caveats: near-duplicates are found by perceptual hash, so look-alike photos of the same wall could still cross splits; one seed per model; ~11% of real cracks are missed (hairline cracks).
