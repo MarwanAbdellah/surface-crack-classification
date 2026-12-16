@@ -204,6 +204,21 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 ## Clean re-evaluation (December 2026)
 
+### Pipeline (clean version)
+
+```mermaid
+flowchart LR
+  A[96,092 raw images<br/>28k Cracked / 68k Non Cracked] --> B[audit.py<br/>MD5 + dHash clusters]
+  B --> C[make_splits.py<br/>group-stratified 80/10/10<br/>no augmentation]
+  C --> D[val + test<br/>natural ratio, untouched]
+  C --> E[train<br/>majority cut to 2x minority]
+  E --> F[run_crack.py<br/>FFNN / RNN / CNN / ResNet18]
+  F -->|early stop on val loss| G[test once:<br/>acc, macro-F1, AUROC, CIs]
+  D --> G
+```
+
+Old pipeline for comparison: raw -> augment x3 -> undersample -> random split (copies of one photo land in train and test).
+
 The original numbers came from a split with leakage: images were augmented x3 and then split randomly, so ~99% of test images had a copy of the same source photo in train (`reports/audit.md`). Re-done with **no augmentation**, a **stratified, duplicate-cluster-grouped 80/10/10 split** of the original 96,092 images (val/test keep the natural ~30% Cracked), and the old tuned hyper-parameters (no re-tuning). Train majority class under-sampled to 2x the minority (chosen on val macro-F1).
 
 | Model | Test accuracy (95% CI) | Macro-F1 | AUROC | Cracked recall | Cracked precision |
