@@ -1,0 +1,37 @@
+ep0 val_loss=0.1346 f1=0.9429
+ep1 val_loss=0.1278 f1=0.9467
+ep2 val_loss=0.1314 f1=0.9440
+ep3 val_loss=0.1281 f1=0.9480
+ep4 val_loss=0.1475 f1=0.9461
+ep5 val_loss=0.1877 f1=0.9323
+{
+ "model": "resnet",
+ "policy": "under_2to1",
+ "n_train": 68361,
+ "epochs_run": 6,
+ "minutes": 9.8,
+ "val_macro_f1": 0.9466763388574224,
+ "test_accuracy": 0.9633714880332986,
+ "test_accuracy_ci95": [
+  0.9598335067637878,
+  0.9668600416233091
+ ],
+ "test_macro_f1": 0.9549350029820229,
+ "test_macro_f1_ci95": [
+  0.9503768029343969,
+  0.9592935032620653
+ ],
+ "test_auroc": 0.9870016954028196,
+ "test_pr_auc": 0.9793008771332596,
+ "test_mcc": 0.9117502014235009,
+ "confusion_matrix": [
+  [
+   6708,
+   53
+  ],
+  [
+   299,
+   2550
+  ]
+ ]
+}

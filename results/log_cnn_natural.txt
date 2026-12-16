@@ -1,0 +1,53 @@
+ep0 val_loss=0.2690 f1=0.8803
+ep1 val_loss=0.3050 f1=0.8841
+ep2 val_loss=0.2352 f1=0.9032
+ep3 val_loss=0.2219 f1=0.9099
+ep4 val_loss=0.2141 f1=0.9189
+ep5 val_loss=0.2073 f1=0.9201
+ep6 val_loss=0.1942 f1=0.9220
+ep7 val_loss=0.2248 f1=0.9127
+ep8 val_loss=0.2008 f1=0.9174
+ep9 val_loss=0.2713 f1=0.8929
+ep10 val_loss=0.1752 f1=0.9332
+ep11 val_loss=0.1664 f1=0.9373
+ep12 val_loss=0.1762 f1=0.9320
+ep13 val_loss=0.1530 f1=0.9379
+ep14 val_loss=0.1731 f1=0.9284
+ep15 val_loss=0.1608 f1=0.9355
+ep16 val_loss=0.1618 f1=0.9322
+ep17 val_loss=0.1905 f1=0.9270
+ep18 val_loss=0.1985 f1=0.9200
+ep19 val_loss=0.1801 f1=0.9284
+ep20 val_loss=0.1571 f1=0.9393
+ep21 val_loss=0.1583 f1=0.9381
+{
+ "model": "cnn",
+ "policy": "natural",
+ "n_train": 76872,
+ "epochs_run": 22,
+ "minutes": 13.0,
+ "val_macro_f1": 0.9378757713353361,
+ "test_accuracy": 0.9534859521331945,
+ "test_accuracy_ci95": [
+  0.9493236212278876,
+  0.957286680541103
+ ],
+ "test_macro_f1": 0.9431785556220507,
+ "test_macro_f1_ci95": [
+  0.9379692837189036,
+  0.9477630475575997
+ ],
+ "test_auroc": 0.9809383862778331,
+ "test_pr_auc": 0.9707051695214489,
+ "test_mcc": 0.8873455043166539,
+ "confusion_matrix": [
+  [
+   6628,
+   133
+  ],
+  [
+   314,
+   2535
+  ]
+ ]
+}

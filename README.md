@@ -188,3 +188,50 @@ surface-crack-classification/
 ## 📄 License
 
 Distributed under the MIT License. See `LICENSE` for more information.
+
+| Package | Managed by | Purpose |
+|---------|-----------|---------|
+| `torch` / `torchvision` | `uv pip install` (GPU wheel) | Model building & training |
+| `pandas` | `uv sync` | DataFrame-based data pipeline |
+| `numpy` | `uv sync` | Numerical operations |
+| `Pillow` / `opencv-python` | `uv sync` | Image loading & preprocessing |
+| `optuna` | `uv sync` | Hyperparameter search |
+| `scikit-learn` | `uv sync` | Classification report, confusion matrix |
+| `matplotlib` / `seaborn` | `uv sync` | Visualisation |
+| `tqdm` | `uv sync` | Progress bars |
+| `ipykernel` | `uv sync` | Jupyter notebook support |
+
+
+## Clean re-evaluation (December 2026)
+
+### Pipeline (clean version)
+
+```mermaid
+flowchart LR
+  A[96,092 raw images<br/>28k Cracked / 68k Non Cracked] --> B[audit.py<br/>MD5 + dHash clusters]
+  B --> C[make_splits.py<br/>group-stratified 80/10/10<br/>no augmentation]
+  C --> D[val + test<br/>natural ratio, untouched]
+  C --> E[train<br/>majority cut to 2x minority]
+  E --> F[run_crack.py<br/>FFNN / RNN / CNN / ResNet18]
+  F -->|early stop on val loss| G[test once:<br/>acc, macro-F1, AUROC, CIs]
+  D --> G
+```
+
+Old pipeline for comparison: raw -> augment x3 -> undersample -> random split (copies of one photo land in train and test).
+
+The original numbers came from a split with leakage: images were augmented x3 and then split randomly, so ~99% of test images had a copy of the same source photo in train (`reports/audit.md`). Re-done with **no augmentation**, a **stratified, duplicate-cluster-grouped 80/10/10 split** of the original 96,092 images (val/test keep the natural ~30% Cracked), and the old tuned hyper-parameters (no re-tuning). Train majority class under-sampled to 2x the minority (chosen on val macro-F1).
+
+| Model | Test accuracy (95% CI) | Macro-F1 | AUROC | Cracked recall | Cracked precision |
+|---|---|---|---|---|---|
+| FFNN | 88.3% (87.6–88.9) | 0.850 | 0.887 | 0.70 | 0.88 |
+| RNN (LSTM) | 88.5% (87.9–89.2) | 0.851 | 0.887 | 0.68 | 0.91 |
+| CNN | 95.6% (95.2–96.0) | 0.946 | 0.979 | 0.89 | 0.96 |
+| ResNet18 (transfer) | 96.3% (96.0–96.7) | 0.955 | 0.987 | 0.90 | 0.98 |
+
+| Train policy (CNN) | Train images | Val macro-F1 | Test acc |
+|---|---|---|---|
+| under_1to1 | 45,574 | 0.935 | 95.2% |
+| under_2to1 (chosen) | 68,361 | 0.940 | 95.6% |
+| natural + class weights | 76,872 | 0.938 | 95.4% |
+
+Reproduce: `uv sync`, `uv run python scripts/audit.py`, `uv run python scripts/make_splits.py`, `uv run python run_crack.py --model resnet --policy under_2to1`. Caveats: near-duplicates are found by perceptual hash, so look-alike photos of the same wall could still cross splits; one seed per model; ~11% of real cracks are missed (hairline cracks).
