@@ -32,3 +32,5 @@ Thumbs.db
 # ── Latex Research ────────────────────────────────────────────────────────
 PDF/
 assets/mlflow.db
+
+!figures/*.png
