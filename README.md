@@ -6,7 +6,7 @@
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.8-blue.svg)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Surface Crack Classification** is a deep learning project that compares four neural network architectures - FFNN, LSTM-RNN, CNN, and Transfer Learning (ResNet18) - for binary classification of cracked vs. non-cracked concrete surface images. It delivers an end-to-end data pipeline (warehousing, EDA, preprocessing, augmentation, class balancing), an Optuna-driven hyperparameter search, and reproducible model evaluation, reaching a top accuracy of **86%** with ResNet18 transfer learning.
+**Surface Crack Classification** is a deep learning project that compares four neural network architectures - FFNN, LSTM-RNN, CNN, and Transfer Learning (ResNet18) - for binary classification of cracked vs. non-cracked concrete surface images. It delivers an end-to-end data pipeline (warehousing, EDA, preprocessing, augmentation, class balancing), an Optuna-driven hyperparameter search, and reproducible model evaluation, reaching **96.3%** test accuracy (macro-F1 0.955) with ResNet18 transfer learning on a clean split. See [Clean re-evaluation](#clean-re-evaluation-december-2026).
 
 ---
 
@@ -29,7 +29,7 @@
 
 ### 📈 5. Deep Performance Insights
 - Documented misclassification analysis: the Cracked class is consistently harder to detect (microcracks visually resemble normal texture).
-- Transfer Learning raises Cracked recall from 52-68% (from-scratch) to **81%** using pretrained ImageNet features.
+- On the clean split, ResNet18 finds **90%** of cracked images, close to the CNN (89%) and well above the FFNN (70%) and RNN (68%).
 
 ---
 
@@ -134,7 +134,7 @@ No automated test suite is included; results are verified per-run through the no
 
 - **Classification reports** with precision, recall, and F1 per class (Cracked / Non-Cracked).
 - **Confusion matrices** for both base and tuned runs.
-- **Baseline vs. tuned comparison** - transfer learning improves from 84% to 86% accuracy after hyperparameter tuning.
+- **Baseline vs. tuned comparison** - the notebooks show 84% to 86% for transfer learning. These older scores come from a split with leakage and are replaced by the [clean re-evaluation](#clean-re-evaluation-december-2026).
 
 ---
 
